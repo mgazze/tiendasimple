@@ -24,7 +24,7 @@ function App() {
         </Routes>
       </main>
 
-      <footer className="pie">TiendaSimple · TP1 Tecnologías Web</footer>
+      <footer className="pie">TiendaSimple · TP2 Tecnologías Web</footer>
     </>
   )
 }

@@ -1,15 +1,53 @@
 import { Link, useParams } from 'react-router'
 import usePagina from '../hooks/usePagina.js'
-import { getProductoPorId } from '../data/productos.js'
+import useProductos from '../hooks/useProductos.js'
 import { formatearPrecio } from '../utils/formato.js'
 
 function Detalle() {
   // El parámetro de la ruta siempre llega como texto: se convierte a número
-  // antes de buscar, porque los id del arreglo son números.
+  // antes de buscar, porque los id de los productos son números.
   const { id } = useParams()
-  const producto = getProductoPorId(Number(id))
+  const { productos, cargando, error, reintentar } = useProductos()
+  const producto = productos.find((p) => p.id === Number(id))
 
-  const encabezado = usePagina(producto ? producto.nombre : 'Producto no encontrado')
+  const titulo = cargando
+    ? 'Cargando…'
+    : error
+      ? 'Error al cargar'
+      : producto
+        ? producto.nombre
+        : 'Producto no encontrado'
+  const encabezado = usePagina(titulo)
+
+  if (cargando) {
+    return (
+      <section>
+        <h1 ref={encabezado} tabIndex={-1}>
+          Cargando producto…
+        </h1>
+        <p role="status">La primera carga puede tardar hasta un minuto.</p>
+      </section>
+    )
+  }
+
+  if (error) {
+    return (
+      <section>
+        <h1 ref={encabezado} tabIndex={-1}>
+          No se pudo cargar el producto
+        </h1>
+        <div role="alert">
+          <p>Hubo un problema al comunicarse con el servidor.</p>
+          <button type="button" className="boton" onClick={reintentar}>
+            Reintentar
+          </button>
+        </div>
+        <Link to="/" className="enlace-volver">
+          ← Volver al catálogo
+        </Link>
+      </section>
+    )
+  }
 
   // Un id inexistente (por ejemplo /producto/999) muestra un mensaje en lugar de fallar.
   if (!producto) {
