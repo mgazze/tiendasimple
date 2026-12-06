@@ -1,0 +1,226 @@
+:root {
+  --fondo: #f5f6f8;
+  --superficie: #ffffff;
+  --texto: #1f2430;
+  --texto-suave: #5b6372;
+  --borde: #dfe3ea;
+  --acento: #2459d3;
+  --acento-oscuro: #1b45a8;
+  --ok: #17703a;
+  --error: #b3261e;
+  --radio: 10px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #14171d;
+    --superficie: #1d222b;
+    --texto: #e8ebf1;
+    --texto-suave: #a3abba;
+    --borde: #2e3541;
+    --acento: #7ea4ff;
+    --acento-oscuro: #a8c1ff;
+    --ok: #5fd08a;
+    --error: #ff8a80;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fondo);
+  line-height: 1.5;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--acento);
+}
+
+a:focus-visible,
+h1:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* El encabezado recibe el foco al cambiar de vista; no hace falta marcarlo */
+h1:focus {
+  outline: none;
+}
+
+/* ---------- Estructura ---------- */
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+}
+
+.marca {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--texto);
+}
+
+.contenido {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2.5rem;
+}
+
+.pie {
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  border-top: 1px solid var(--borde);
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+}
+
+.subtitulo {
+  margin: 0 0 1.25rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- Catálogo ---------- */
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.tarjeta-imagen {
+  display: grid;
+  place-items: center;
+  height: 120px;
+  margin-bottom: 0.75rem;
+  font-size: 3.5rem;
+  background: var(--fondo);
+  border-radius: 8px;
+}
+
+.tarjeta-titulo {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.tarjeta-descripcion {
+  flex: 1;
+  margin: 0 0 0.75rem;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.precio {
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.boton {
+  align-self: flex-start;
+  padding: 0.5rem 1rem;
+  color: #fff;
+  background: var(--acento-oscuro);
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+  .boton {
+    color: #10141b;
+    background: var(--acento);
+  }
+}
+
+.boton:hover {
+  filter: brightness(1.1);
+}
+
+/* ---------- Detalle ---------- */
+.enlace-volver {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.detalle-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) 1fr;
+  gap: 1.5rem;
+  padding: 1.25rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.detalle-imagen {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  font-size: 6rem;
+  background: var(--fondo);
+  border-radius: 8px;
+}
+
+.categoria {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--texto-suave);
+}
+
+.precio-grande {
+  font-size: 1.6rem;
+}
+
+.stock {
+  font-weight: 600;
+  color: var(--ok);
+}
+
+.sin-stock {
+  color: var(--error);
+}
+
+@media (max-width: 640px) {
+  .detalle-cuerpo {
+    grid-template-columns: 1fr;
+  }
+}
