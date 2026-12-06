@@ -1,0 +1,19 @@
+name: Construir imagen Docker del backend
+
+on:
+  push:
+    branches: ["main"]
+
+# El pipeline solo necesita leer el código del repositorio.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+
+      - name: Construir la imagen Docker del backend
+        run: docker build -t tiendasimple-backend ./backend
