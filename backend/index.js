@@ -15,7 +15,7 @@ app.get('/api/productos', (req, res) => {
 
 // Ruta de salud: Render la usa para saber si el servicio está funcionando.
 app.get('/health', (req, res) => {
-  res.json({ estado: 'ok' });
+  res.json({ estado: 'ok', servicio: 'tiendasimple-api' });
 });
 
 // El middleware de ruta inexistente y el de errores van al final.

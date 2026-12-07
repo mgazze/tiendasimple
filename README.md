@@ -1,6 +1,6 @@
 # TiendaSimple · TP2 Integrador
 
-Tecnologías Web 2026 · Tecnicatura en Informática Aplicada al Diseño Multimedia y Sitios Web · UNL
+Tecnologías Web 2026 · Tecnicatura en Informática Aplicada al Diseño Multimedia y Sitios Web · UNL  
 Alumno: Martín Gazze
 
 Continuación y cierre del proyecto TiendaSimple: el catálogo de productos ahora lo sirve un backend propio, con pipeline de CI y despliegue automático.
